@@ -9,7 +9,7 @@ Formulário de Relatório de Vistoria de Fiscalização (antes: Relatório de Vi
 - Quantidades e valores unitários conforme as planilhas "Custo de Expansão" (valor ajustado).
 
 ### Atenção
-- Avenida General Meira: o valor unitário da Cota Expansão 6 (R$ 2.874,41) foi calculado a partir do total aprovado (R$ 353.562,51, Ofício 16033/2026); confirmar na planilha.
+- Avenida General Meira: quantidades, valores e descrição dos serviços conferidos na Carta PROJ 003/2026 da IP FOZ (40 pontos da Cota Expansão 2 a R$ 5.174,19 e 51 da Cota Expansão 6 a R$ 2.874,41; total R$ 353.562,51).
 - Rua Perdigão: Ofício 16473/2026 (R$ 13.949,97); quantidade, cota e valor unitário ficam para preencher.
 - Cotas 6 e 7: a descrição usa o texto genérico do serviço; conferir com o Anexo 7.
 
