@@ -18,6 +18,7 @@ body { margin:0; background:var(--bg); color:var(--fg); font:15px/1.45 system-ui
 .hi b { color:var(--acc); } .hi .o { overflow-wrap:anywhere; } .hi .d { grid-column:2; color:var(--mut); font-size:11.5px; }
 .hi button { padding:0 6px; font-size:12px; border:0; background:none; color:var(--mut); }
 .hstat { font-size:12px; margin:0 0 8px; padding:6px 8px; border-radius:8px; background:var(--soft); color:var(--fg); } .hstat.erro { background:#fdecea; color:#8a1c12; }
+.hi .tag { font-size:10.5px; color:var(--mut); border:1px solid var(--line); border-radius:6px; padding:0 5px; align-self:start; }
 .hi.dup { background:#fdecea; } .hist .empty { font-size:12.5px; color:var(--mut); }
 @media (max-width:900px){ .layout { flex-direction:column; } .hist { width:100%; position:static; max-height:240px; } }
 h1 { font-size:22px; margin:0 0 4px; } .sub { color:var(--mut); margin:0 0 18px; }
@@ -54,7 +55,7 @@ button.pri { background:var(--acc); color:var(--accfg); border-color:var(--acc);
 </head>
 <body>
 <div class="layout">
-<aside class="hist"><h3>Histórico de PDFs</h3><p class="hs">Número atribuído a cada obra neste navegador. O próximo número sugerido considera o maior já usado.</p><div id="histStat" class="hstat"></div><div id="histList"></div><div class="tools" style="margin:8px 0 0"><button class="mini" onclick="exportHist()" title="Baixa um arquivo com o histórico, para guardar ou levar a outro navegador">Exportar</button><button class="mini" onclick="document.getElementById('histIn').click()" title="Junta ao histórico atual os registros de um arquivo exportado">Importar</button><button class="mini" onclick="limparHist()">Limpar</button><input type="file" id="histIn" accept=".json,application/json" hidden onchange="importHist(this.files[0]); this.value=''"></div></aside>
+<aside class="hist"><h3>Histórico de PDFs</h3><p class="hs">Relatórios já emitidos no SID (fixos na página, iguais para todos) e os gerados neste navegador. O próximo número sugerido considera o maior já usado.</p><div id="histStat" class="hstat"></div><div id="histList"></div><div class="tools" style="margin:8px 0 0"><button class="mini" onclick="exportHist()" title="Baixa um arquivo com o histórico, para guardar ou levar a outro navegador">Exportar</button><button class="mini" onclick="document.getElementById('histIn').click()" title="Junta ao histórico atual os registros de um arquivo exportado">Importar</button><button class="mini" onclick="limparHist()">Limpar</button><input type="file" id="histIn" accept=".json,application/json" hidden onchange="importHist(this.files[0]); this.value=''"></div></aside>
 <div class="wrap">
   <h1>Relatório de Vistoria de Fiscalização</h1>
   <p class="sub">SMOB/DIIP · Contrato nº 208/2025 · preencha os campos e gere o PDF com o timbrado da Prefeitura.</p>
@@ -751,12 +752,35 @@ function desfazer() { if (!ultima) return; restaurar(ultima); ultima = null; $('
 function salvarAss() { store.set('ass3', [...document.querySelectorAll('#assinantes .sig')].map(r => ({nome:r.querySelector('.nome').value, cargo:r.querySelector('.cargo').value, mat:r.querySelector('.mat').value, on:r.querySelector('.on').checked, cpf:!!r.dataset.cpf, ip:!!r.dataset.ip}))); }
 function hist() { return store.get('hist') || []; }
 const normNum = (n, a) => String(n || '').trim().toLowerCase() + '/' + String(a || '').trim();
+// Relatórios de Vistoria de Fiscalização já emitidos, conforme o SID (tipo 887). Fixo na página: aparece igual em qualquer navegador. Atualizar a cada nova emissão.
+const HIST_SID_DATA = '17/12/2026';
+const HIST_SID = [
+ {"numero": "18", "ano": "2026", "obra": "Avenida Gramado", "quando": "17/12/2026"},
+ {"numero": "17", "ano": "2026", "obra": "Travessa 1º de Maio", "quando": "17/12/2026"},
+ {"numero": "16", "ano": "2026", "obra": "Batalhão da Polícia Militar", "quando": "17/12/2026"},
+ {"numero": "15", "ano": "2026", "obra": "CMEI Ouro Verde", "quando": "17/12/2026"},
+ {"numero": "14", "ano": "2026", "obra": "Verificação documental do CRF/FGTS (Notificação nº 06/2026)", "quando": "15/12/2026"},
+ {"numero": "12", "ano": "2026", "obra": "Avenida João Paulo II", "quando": "11/12/2026"},
+ {"numero": "11", "ano": "2026", "obra": "Playground da Praça Sérgio Luiz Winkert", "quando": "10/12/2026"},
+ {"numero": "10", "ano": "2026", "obra": "Reordenação dos Marcos I a III (Carta DIR 029/2026)", "quando": "01/12/2026"},
+ {"numero": "9", "ano": "2026", "obra": "Alameda José dos Santos Veiga", "quando": "25/11/2026"},
+ {"numero": "8", "ano": "2026", "obra": "Rua Paulo Colombelli", "quando": "25/11/2026"},
+ {"numero": "7", "ano": "2026", "obra": "Praça da Rua Hermann F. x Rua Balduíno W.", "quando": "19/11/2026"},
+ {"numero": "6", "ano": "2026", "obra": "Rua Martin Nieuwenhoff", "quando": "19/11/2026"},
+ {"numero": "5", "ano": "2026", "obra": "Rua Joaquim Montegute", "quando": "19/11/2026"},
+ {"numero": "4", "ano": "2026", "obra": "Avenida Paraná", "quando": "19/11/2026"}
+];
+const ordData = q => { const m = /(\d{2})\/(\d{2})\/(\d{4})(?:\s+(\d{2}):(\d{2}))?/.exec(q || ''); return m ? m[3] + m[2] + m[1] + (m[4] || '00') + (m[5] || '00') : ''; };
+function histTodos() { const loc = hist(), lk = new Set(loc.map(x => normNum(x.numero, x.ano)));
+  const todos = loc.map((x, i) => ({ ...x, li: i })).concat(HIST_SID.filter(x => !lk.has(normNum(x.numero, x.ano))).map(x => ({ ...x, sid: true })));
+  return todos.sort((a, b) => ordData(b.quando).localeCompare(ordData(a.quando)) || (parseInt(b.numero, 10) || 0) - (parseInt(a.numero, 10) || 0)); }
 function histStatus() {
-  const h = hist(), el = $('histStat'); let ok = true;
+  const el = $('histStat'); let ok = true;
   try { localStorage.setItem('__t', '1'); ok = localStorage.getItem('__t') === '1'; localStorage.removeItem('__t'); } catch (e) { ok = false; }
   if (!ok || store.ok === false) { el.className = 'hstat erro'; el.textContent = 'Este navegador não está guardando dados (aba anônima ou armazenamento bloqueado). O histórico some ao fechar. Use Exportar depois de gerar.'; return; }
   el.className = 'hstat';
-  el.textContent = h.length ? h.length + (h.length === 1 ? ' relatório guardado' : ' relatórios guardados') + ' neste navegador. Último: nº ' + (h[0].numero || 's/nº') + '/' + h[0].ano + '.' : 'Guardado neste navegador. Nada gerado ainda.';
+  const t = histTodos(), nl = t.filter(x => !x.sid).length;
+  el.textContent = t.length + ' emitidos (' + (t.length - nl) + ' do SID até ' + HIST_SID_DATA + (nl ? ' e ' + nl + (nl === 1 ? ' gerado' : ' gerados') + ' neste navegador' : '') + '). Último: nº ' + (t[0].numero || 's/nº') + '/' + t[0].ano + '.';
 }
 function exportHist() { const h = hist(); if (!h.length) { alert('O histórico está vazio.'); return; }
   const d = new Date(), nome = 'historico_relatorios_' + d.toISOString().slice(0, 10) + '.json';
@@ -764,25 +788,24 @@ function exportHist() { const h = hist(); if (!h.length) { alert('O histórico e
 function importHist(f) { if (!f) return; const r = new FileReader();
   r.onload = () => { try { const novos = JSON.parse(r.result); if (!Array.isArray(novos)) throw 0; const atual = hist(), chave = x => [x.numero, x.ano, x.obra, x.quando].join('|'), vistos = new Set(atual.map(chave)); let n = 0;
       novos.forEach(x => { if (x && typeof x === 'object' && !vistos.has(chave(x))) { atual.push({ numero: String(x.numero || ''), ano: String(x.ano || ''), obra: String(x.obra || ''), quando: String(x.quando || '') }); vistos.add(chave(x)); n++; } });
-      const ord = q => { const m = /(\d{2})\/(\d{2})\/(\d{4})(?:\s+(\d{2}):(\d{2}))?/.exec(q || ''); return m ? m[3] + m[2] + m[1] + (m[4] || '00') + (m[5] || '00') : ''; };
-      atual.sort((a, b) => ord(b.quando).localeCompare(ord(a.quando))); store.set('hist', atual.slice(0, 300)); renderHist(); alert(n + ' registro(s) importado(s).'); }
+      atual.sort((a, b) => ordData(b.quando).localeCompare(ordData(a.quando))); store.set('hist', atual.slice(0, 300)); renderHist(); alert(n + ' registro(s) importado(s).'); }
     catch (e) { alert('Arquivo inválido. Use um arquivo gerado por "Exportar".'); } };
   r.readAsText(f); }
 function renderHist() {
   histStatus();
-  const h = hist(), cont = {}; h.forEach(x => { const k = normNum(x.numero, x.ano); cont[k] = (cont[k] || 0) + 1; });
-  $('histList').innerHTML = h.length ? h.map((x, i) => `<div class="hi${cont[normNum(x.numero, x.ano)] > 1 ? ' dup' : ''}"><b>${esc(x.numero || 's/nº')}/${esc(x.ano)}</b><span class="o">${esc(x.obra || '(sem obra)')}</span><button title="Remover do histórico" onclick="delHist(${i})">✕</button><span class="d">${esc(x.quando)}</span></div>`).join('') : '<div class="empty">Nenhum PDF gerado ainda.</div>'; }
+  const h = histTodos(), cont = {}; h.forEach(x => { const k = normNum(x.numero, x.ano); cont[k] = (cont[k] || 0) + 1; });
+  $('histList').innerHTML = h.map(x => `<div class="hi${cont[normNum(x.numero, x.ano)] > 1 ? ' dup' : ''}"><b>${esc(x.numero || 's/nº')}/${esc(x.ano)}</b><span class="o">${esc(x.obra || '(sem obra)')}</span>${x.sid ? '<span class="tag" title="Emitido conforme o SID">SID</span>' : `<button title="Remover do histórico" onclick="delHist(${x.li})">✕</button>`}<span class="d">${esc(x.quando)}</span></div>`).join(''); }
 function delHist(i) { const h = hist(); h.splice(i, 1); store.set('hist', h); renderHist(); }
 function limparHist() { if (confirm('Apagar todo o histórico de PDFs gerados?')) { store.set('hist', []); renderHist(); } }
 function addHist(D) { const h = hist(); const d = new Date();
   h.unshift({ numero: D.numero, ano: D.ano, obra: D.obra, quando: d.toLocaleDateString('pt-BR') + ' ' + d.toLocaleTimeString('pt-BR', {hour:'2-digit', minute:'2-digit'}) });
   store.set('hist', h.slice(0, 300)); renderHist(); }
-function maxNumero(ano) { let m = 0; hist().forEach(x => { if (String(x.ano).trim() === String(ano).trim()) { const r = /(\d+)\s*$/.exec(x.numero || ''); if (r) m = Math.max(m, +r[1]); } }); return m; }
+function maxNumero(ano) { let m = 0; histTodos().forEach(x => { if (String(x.ano).trim() === String(ano).trim()) { const r = /(\d+)\s*$/.exec(x.numero || ''); if (r) m = Math.max(m, +r[1]); } }); return m; }
 function gerar() {
   salvarAss(); const D = coletar();
   if (!D.assinantes.length) { alert('Marque ao menos um assinante.'); return; }
-  const dup = hist().find(x => normNum(x.numero, x.ano) === normNum(D.numero, D.ano) && D.numero.trim());
-  if (dup && !confirm('O relatório nº ' + D.numero + '/' + D.ano + ' já foi gerado para "' + (dup.obra || 'outra obra') + '" (' + dup.quando + ').\n\nGerar mesmo assim com o mesmo número?')) return;
+  const dup = histTodos().find(x => normNum(x.numero, x.ano) === normNum(D.numero, D.ano) && D.numero.trim());
+  if (dup && !confirm('O relatório nº ' + D.numero + '/' + D.ano + ' já foi gerado para "' + (dup.obra || 'outra obra') + '" (' + dup.quando + (dup.sid ? ', consta no SID' : '') + ').\n\nGerar mesmo assim com o mesmo número?')) return;
   const doc = gerarTermo(window.jspdf.jsPDF, D, FOOTER);
   const slug = (D.obra || 'obra').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^\w]+/g, '_').slice(0, 50);
   const S = snapshot();
