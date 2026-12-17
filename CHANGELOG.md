@@ -2,6 +2,13 @@
 
 Formulário de Relatório de Vistoria de Fiscalização (antes: Relatório de Vistoria com Parecer de Fiscalização; antes: Termo de Aceite de Obra de Expansão) · SMOB/DIIP · Contrato nº 208/2025.
 
+## 2.4 – 17/12/2026
+
+### Adicionado
+- Caixa do histórico de PDFs com status visível ("N relatórios guardados neste navegador"), que fica vermelha com aviso quando o navegador não consegue gravar (aba anônima ou armazenamento bloqueado). O aviso também aparece ao gerar o PDF.
+- Botões Exportar e Importar no histórico: baixam e juntam um arquivo .json, sem duplicar registros e ordenando por data, para levar o histórico a outro navegador ou recuperá-lo depois de uma limpeza.
+- A página pede ao navegador armazenamento persistente.
+
 ## 2.3 – 17/12/2026
 
 ### Adicionado
