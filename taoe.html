@@ -1068,17 +1068,16 @@ const OBRAS = [
   "projeto": "",
   "serv": [
    {
-    "desc": "Instalação de ponto de iluminação pública adicional – Cota Expansão 2",
+    "desc": "Instalação de ponto exclusivo de iluminação pública adicional em outras vias – Cota Expansão 2",
     "qtdAut": "40",
     "unit": "5.174,19"
    },
    {
-    "desc": "Instalação de ponto de iluminação pública adicional – Cota Expansão 6",
+    "desc": "Instalação de ponto exclusivo de iluminação pública adicional em outras vias – Cota Expansão 6",
     "qtdAut": "51",
     "unit": "2.874,41"
    }
-  ],
-  "aviso": "Ofício 16033/2026 (assinado em 03/12): 91 pontos, total R$ 353.562,51. O valor unitário da Cota Expansão 6 foi calculado a partir do total aprovado; confira na planilha \"Custo de Expansão\"."
+  ]
  },
  {
   "g": "Autorizadas",
@@ -1221,7 +1220,7 @@ const OBRAS = [
   ],
   "aviso": "Ofício 16473/2026 (11/12): aprovado o valor total ajustado de R$ 13.949,97. Quantidade de pontos, cota e valor unitário não estão aqui; preencha conforme a planilha \"Custo de Expansão\"."
  }
-];
+];;
 function carregarObra(i) {
   if (i === '') return; const o = OBRAS[+i];
   const keep = { numero: $('numero').value, ano: $('ano').value, dataTermo: $('dataTermo').value };
