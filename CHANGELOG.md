@@ -2,6 +2,15 @@
 
 Formulário de Relatório de Vistoria de Fiscalização (antes: Relatório de Vistoria com Parecer de Fiscalização; antes: Termo de Aceite de Obra de Expansão) · SMOB/DIIP · Contrato nº 208/2025.
 
+## 2.5 – 17/12/2026
+
+### Adicionado
+- O histórico de PDFs agora traz, fixos na página, os 14 Relatórios de Vistoria de Fiscalização já emitidos no SID (nº 4 a 12 e 14 a 18, conferidos em 17/12/2026), marcados com "SID". Aparecem iguais em qualquer navegador. Os gerados no próprio navegador entram junto, com botão para remover.
+- O próximo número sugerido e o aviso de número repetido consideram também os emitidos no SID.
+
+### Atenção
+- A lista do SID é parte do código (`HIST_SID`) e precisa ser atualizada a cada nova emissão.
+
 ## 2.4 – 17/12/2026
 
 ### Adicionado
