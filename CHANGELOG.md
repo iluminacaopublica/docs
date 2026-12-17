@@ -2,6 +2,17 @@
 
 Formulário de Relatório de Vistoria de Fiscalização (antes: Relatório de Vistoria com Parecer de Fiscalização; antes: Termo de Aceite de Obra de Expansão) · SMOB/DIIP · Contrato nº 208/2025.
 
+## 2.3 – 17/12/2026
+
+### Adicionado
+- 11 obras no menu "Obras com orçamento aprovado" (de 19 para 30), todas no grupo "Autorizadas": Avenida General Meira (ciclofaixa, 91 pontos), Batalhão da Polícia Militar (48), Alameda Ametista (CMEI Ouro Verde, 1), Avenida Gramado (1), Rua Sérgio Gaspareto (5), Avenida Felipe Wandscheer (7), Estacionamento do Hospital Municipal (21), CMEI Viviane Jara Benites (32), Rua Airton Moreira (3), Avenida Olímpio Rafagnin (21) e Rua Perdigão.
+- Quantidades e valores unitários conforme as planilhas "Custo de Expansão" (valor ajustado).
+
+### Atenção
+- Avenida General Meira: o valor unitário da Cota Expansão 6 (R$ 2.874,41) foi calculado a partir do total aprovado (R$ 353.562,51, Ofício 16033/2026); confirmar na planilha.
+- Rua Perdigão: Ofício 16473/2026 (R$ 13.949,97); quantidade, cota e valor unitário ficam para preencher.
+- Cotas 6 e 7: a descrição usa o texto genérico do serviço; conferir com o Anexo 7.
+
 ## 2.2 – 05/11/2026
 
 ### Alterado
