@@ -1,5 +1,13 @@
 # Histórico de versões do painel de obras de expansão (SMOB/DIIP)
 
+## 1.8 · 24/12/2026
+- Celular: o menu do topo deixou de ficar sobre o conteúdo, e a página não rola mais para o lado por causa do filtro de situação. A cena animada fica na faixa de baixo do topo, sem passar atrás do texto.
+- Relatórios de vistoria 4, 5, 7, 8, 9, 11 e 12: passa a constar o parecer "Conforme, sem pendências", conferido em cada relatório no SID. No Relatório 11, Winkert, 2 de 2 pontos.
+- Ofício 17013/2026: a descrição agora diz que o quadro trata das 13 obras com empenho emitido até 17/12/2026 (antes dizia todas as obras).
+- Critério de pagamento: o painel deixa claro que é critério da Diretoria e que o Ofício 17013/2026 propôs o procedimento à concessionária para as 13 obras com empenho emitido (antes o ofício aparecia como origem da regra).
+- Tabela de obras: o total de empenhado passa a mostrar também a Nota 35965, que é global e não aparece por obra.
+- Os relatórios aparecem com o número do SID.
+
 ## 1.7 · 24/12/2026
 - Animação do topo: retirado o texto "Prefeitura de Foz" da caçamba da caminhonete; fica só o logotipo da Prefeitura na porta.
 
