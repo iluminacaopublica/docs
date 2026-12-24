@@ -1,5 +1,8 @@
 # Histórico de versões do painel de obras de expansão (SMOB/DIIP)
 
+## 1.5 · 24/12/2026
+- Animação do topo: um carro branco da Prefeitura chega e para, e os dois fiscais descem para começar a vistoria. Uniformes em azul marinho com listras amarelas e capacetes brancos.
+
 ## 1.4 · 24/12/2026
 - Animação do topo refeita: dois fiscais da Prefeitura vistoriam juntos cada ponto de luz e o balão mostra apenas "OK". Uma das luminárias falha na vistoria (pisca e não acende) e recebe o X vermelho de pendência.
 
