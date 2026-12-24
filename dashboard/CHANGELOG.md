@@ -1,5 +1,8 @@
 # Histórico de versões do painel de obras de expansão (SMOB/DIIP)
 
+## 1.11 · 24/12/2026
+- Cabeçalho entre 761 e 1200 px de largura (tablet e janela estreita): o texto da Diretoria, da Secretaria e do painel passa a aparecer, com o menu em uma segunda linha.
+
 ## 1.10 · 24/12/2026
 - Cabeçalho: passa a trazer, ao lado do logotipo, Diretoria de Iluminação Pública, Secretaria Municipal de Obras e Painel de obras de expansão.
 - Animação do topo: a caminhonete entra pela borda esquerda da página (antes surgia no meio da tela, cortada na borda da cena). A rua, a cidade e o céu se estendem por toda a largura.
