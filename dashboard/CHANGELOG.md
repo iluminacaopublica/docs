@@ -1,5 +1,15 @@
 # Histórico de versões do painel de obras de expansão (SMOB/DIIP)
 
+## 1.1 · 24/12/2026
+- Incluídas as Notas de Empenho 35965/2026 (global, R$ 2.478.074,37, cobre 15 obras e os 2 pontos do Winkert) e 35977/2026 (R$ 62.817,71, diferença de T2 para T3), ambas de 21/12/2026.
+- A Nota 32381 passa a constar como anulada e substituída pela 35965.
+- A coluna Termo de Aceite foi substituída pelo Relatório de Vistoria de Fiscalização, documento que a Prefeitura emite em cada obra.
+- Vistoria parcial sinalizada: Bosque Guarani, com 124 dos 206 pontos (Fase 2) no Relatório 20/2026.
+- Alerta de vigência do T3 (IPCAt3) no topo da página.
+- Novo cabeçalho com o logotipo da Secretaria de Obras.
+- O quadro de conferência com a concessionária e o valor a empenhar deixam de ser exibidos nesta versão.
+- Dados da concessionária relidos em 24/12/2026, sem alteração nos totais (37 obras, 1.031 pontos).
+
 ## 1.0 · 24/12/2026
 - Primeira versão do painel de acompanhamento das obras de expansão da Cota Expansão.
 - 37 obras em seis situações, com valores sempre em IPCAt2 (aprovado e empenhado) e IPCAt3, mais a diferença entre os dois.
