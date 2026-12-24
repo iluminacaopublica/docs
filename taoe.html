@@ -573,6 +573,7 @@ function gerarTermo(jsPDF, D, footerB64) {
   rows.push([{ content: 'Total', styles: { fontStyle: 'bold' } }, { content: String(qa), styles: { fontStyle: 'bold' } }, { content: qe ? String(qe) : '', styles: { fontStyle: 'bold' } }, '', { content: money(totAut), styles: { fontStyle: 'bold' } }, { content: qe ? money(totExec) : '', styles: { fontStyle: 'bold' } }]);
   tbl({ head: [['Serviço', 'Qtd. autorizada', 'Qtd. executada', 'Valor unitário (R$)', 'Valor autorizado (R$)', 'Valor executado (R$)']], body: rows,
     columnStyles: { 1: { halign: 'center', cellWidth: 20 }, 2: { halign: 'center', cellWidth: 20 }, 3: { halign: 'right', cellWidth: 24 }, 4: { halign: 'right', cellWidth: 26 }, 5: { halign: 'right', cellWidth: 26 } } });
+  if (qe > 0 && qe < qa) para(`VISTORIA PARCIAL: este relatório abrange ${qe} dos ${qa} quantitativos autorizados; os demais não foram objeto desta vistoria.`, { size: 9.5, bold: true, justify: true });
   para('Observação: o valor a ser considerado para fins de pagamento é o dos quantitativos efetivamente executados e verificados, limitado ao valor autorizado no ofício de aprovação do orçamento.', { size: 9, justify: true });
 
   // 3. Vistoria
@@ -753,8 +754,10 @@ function salvarAss() { store.set('ass3', [...document.querySelectorAll('#assinan
 function hist() { return store.get('hist') || []; }
 const normNum = (n, a) => String(n || '').trim().toLowerCase() + '/' + String(a || '').trim();
 // Relatórios de Vistoria de Fiscalização já emitidos, conforme o SID (tipo 887). Fixo na página: aparece igual em qualquer navegador. Atualizar a cada nova emissão.
-const HIST_SID_DATA = '17/12/2026';
+const HIST_SID_DATA = '24/12/2026';
 const HIST_SID = [
+ {"numero": "21", "ano": "2026", "obra": "Avenida Fiorino Brol", "quando": "24/12/2026"},
+ {"numero": "20", "ano": "2026", "obra": "Bosque Guarani, área externa (vistoria parcial)", "quando": "23/12/2026"},
  {"numero": "18", "ano": "2026", "obra": "Avenida Gramado", "quando": "17/12/2026"},
  {"numero": "17", "ano": "2026", "obra": "Travessa 1º de Maio", "quando": "17/12/2026"},
  {"numero": "16", "ano": "2026", "obra": "Batalhão da Polícia Militar", "quando": "17/12/2026"},
@@ -801,6 +804,11 @@ function addHist(D) { const h = hist(); const d = new Date();
   h.unshift({ numero: D.numero, ano: D.ano, obra: D.obra, quando: d.toLocaleDateString('pt-BR') + ' ' + d.toLocaleTimeString('pt-BR', {hour:'2-digit', minute:'2-digit'}) });
   store.set('hist', h.slice(0, 300)); renderHist(); }
 function maxNumero(ano) { let m = 0; histTodos().forEach(x => { if (String(x.ano).trim() === String(ano).trim()) { const r = /(\d+)\s*$/.exec(x.numero || ''); if (r) m = Math.max(m, +r[1]); } }); return m; }
+function avisosGerar(D) { const n = (x) => { const v = parseFloat(String(x || '').replace(/\./g, '').replace(',', '.')); return isNaN(v) ? 0 : v; };
+  const qa = D.servicos.reduce((s, x) => s + n(x.qtdAut), 0), qe = D.servicos.reduce((s, x) => s + n(x.qtdExec), 0), av = [];
+  if (!qe) av.push('Atenção: a quantidade executada ficou em branco, então o valor executado não aparece no relatório.');
+  else if (qe < qa) av.push('Vistoria parcial registrada no PDF: ' + qe + ' de ' + qa + ' quantitativos autorizados.');
+  return av; }
 function gerar() {
   salvarAss(); const D = coletar();
   if (!D.assinantes.length) { alert('Marque ao menos um assinante.'); return; }
@@ -811,8 +819,10 @@ function gerar() {
   const S = snapshot();
   doc.save('Relatorio_de_Vistoria_' + (D.numero ? D.numero.replace(/\W/g,'-') + '_' : '') + slug + '.pdf');
   addHist(D);
+  const av = avisosGerar(D);
   if (store.ok === false) alert('Atenção: este navegador não guardou o histórico (aba anônima ou armazenamento bloqueado). Use "Exportar" na caixa do histórico.');
   if ($('seq').checked) proximaObra(S);
+  if (av.length) $('stat').textContent = ($('seq').checked ? $('stat').textContent + ' ' : 'PDF gerado. ') + av.join(' ');
 }
 // Obras com orçamento aprovado (ofícios SMOB/DIIP e painel obras.ipfoz.com.br, atualizado em 17/12/2026). Campos vazios: preencher à mão.
 const OBRAS = [
@@ -943,37 +953,22 @@ const OBRAS = [
   ]
  },
  {
-  "g": "Em execução",
-  "l": "Bosque Guarani",
-  "aviso": "Verifique a quantidade de pontos: a Carta 021/2026 e o Ofício 11301/2026 autorizam 206 pontos, mas o painel da IPFOZ mostra 234. Não consta aprovação de alteração de quantitativo.",
-  "obra": "Implantação de iluminação pública no Bosque Guarani",
-  "bairro": "",
-  "projeto": "",
-  "serv": [
-   {
-    "desc": "Instalação de ponto de iluminação pública adicional – Cota Expansão 1",
-    "qtdAut": "206",
-    "unit": "4.647,92"
-   }
-  ]
- },
- {
-  "g": "Em execução",
+  "g": "Energizadas",
   "l": "Playground da Praça Sérgio Luiz Winkert",
-  "aviso": "Verifique a quantidade de pontos: o Ofício 11341/2026 aprovou 1 ponto (1 poste com 3 luminárias), mas o painel da IPFOZ conta 3 pontos.",
+  "aviso": "O projeto revisado tem 2 pontos (Ofício 16804/2026, de 16/12/2026). O painel da IP FOZ contava 3 pontos em 24/12/2026.",
   "obra": "Implantação de iluminação pública no Playground da Praça Sérgio Luiz Winkert",
   "bairro": "Alvorada",
   "projeto": "",
   "serv": [
    {
     "desc": "Instalação de ponto de iluminação pública adicional – Cota Expansão 1",
-    "qtdAut": "1",
+    "qtdAut": "2",
     "unit": "4.647,99"
    }
   ]
  },
  {
-  "g": "Em execução",
+  "g": "Energizadas",
   "l": "Alameda José dos Santos Veiga",
   "obra": "Implantação de iluminação pública na Alameda José dos Santos Veiga",
   "bairro": "",
@@ -987,7 +982,7 @@ const OBRAS = [
   ]
  },
  {
-  "g": "Em execução",
+  "g": "Energizadas",
   "l": "Avenida Paraná",
   "obra": "Implantação de iluminação pública na Avenida Paraná",
   "bairro": "",
@@ -1001,7 +996,7 @@ const OBRAS = [
   ]
  },
  {
-  "g": "Autorizadas",
+  "g": "Energizadas",
   "l": "Avenida João Paulo II",
   "aviso": "Verifique se os 44 pontos são mesmo adicionais (Cota Expansão). O Ofício 10982/2026 trata de implantação e modernização; ponto que apenas substitui luminária existente não é pago como Cota Expansão.",
   "obra": "Implantação e modernização de iluminação pública na Avenida João Paulo II",
@@ -1021,9 +1016,9 @@ const OBRAS = [
   ]
  },
  {
-  "g": "Autorizadas",
+  "g": "Energizadas",
   "l": "Avenida Fiorino Brol",
-  "aviso": "Verifique a quantidade de pontos: a Carta 020/2026 e o Ofício 11372/2026 autorizam 208 pontos, mas o painel da IPFOZ mostra 209.",
+  "aviso": "A Carta 020/2026 e o Ofício 11372/2026 autorizam 208 pontos, mas o painel da IP FOZ mostra 209. Relatório nº 21/2026 já emitido em 24/12/2026 (208 pontos).",
   "obra": "Implantação de iluminação pública na Avenida Fiorino Brol",
   "bairro": "",
   "projeto": "",
@@ -1036,37 +1031,7 @@ const OBRAS = [
   ]
  },
  {
-  "g": "Autorizadas",
-  "l": "Campo CRG14",
-  "aviso": "Verifique se há aprovação de orçamento: os Ofícios 7456/2026 e 9201/2026 apenas solicitaram estudo de viabilidade e projeto, e o painel da IPFOZ já os conta como autorizados. Pontos que não forem de Cota Expansão não serão pagos por ela.",
-  "obra": "Implantação de iluminação pública no Campo CRG14",
-  "bairro": "",
-  "projeto": "",
-  "serv": [
-   {
-    "desc": "Instalação de ponto de iluminação pública adicional – Cota Expansão 1",
-    "qtdAut": "42",
-    "unit": ""
-   }
-  ]
- },
- {
-  "g": "Autorizadas",
-  "l": "Campo e entorno – B. Três Bandeiras",
-  "aviso": "Verifique se há aprovação de orçamento: os Ofícios 7456/2026 e 9201/2026 apenas solicitaram estudo de viabilidade e projeto, e o painel da IPFOZ já os conta como autorizados. Pontos que não forem de Cota Expansão não serão pagos por ela.",
-  "obra": "Implantação de iluminação pública no Campo e Entorno do Bairro Três Bandeiras",
-  "bairro": "Três Bandeiras",
-  "projeto": "",
-  "serv": [
-   {
-    "desc": "Instalação de ponto de iluminação pública adicional – Cota Expansão 1",
-    "qtdAut": "21",
-    "unit": ""
-   }
-  ]
- },
- {
-  "g": "Autorizadas",
+  "g": "Energizadas",
   "l": "Avenida Alemanha",
   "obra": "Implantação de iluminação pública na Avenida Alemanha",
   "bairro": "",
@@ -1085,7 +1050,7 @@ const OBRAS = [
   ]
  },
  {
-  "g": "Autorizadas",
+  "g": "Energizadas",
   "l": "Rua Argemiro Lemos",
   "obra": "Implantação de iluminação pública na Rua Argemiro Lemos",
   "bairro": "",
@@ -1100,6 +1065,161 @@ const OBRAS = [
     "desc": "Instalação de ponto de iluminação pública adicional – Cota Expansão 4",
     "qtdAut": "5",
     "unit": "1.187,83"
+   }
+  ]
+ },
+ {
+  "g": "Energizadas",
+  "l": "Batalhão da Polícia Militar (Av. General Meira, 2000)",
+  "obra": "Implantação de iluminação pública no Batalhão da Polícia Militar",
+  "bairro": "",
+  "projeto": "",
+  "serv": [
+   {
+    "desc": "Instalação de ponto não exclusivo de iluminação pública adicional em outras vias – Cota Expansão 3",
+    "qtdAut": "48",
+    "unit": "661,63"
+   }
+  ]
+ },
+ {
+  "g": "Energizadas",
+  "l": "Alameda Ametista (CMEI Ouro Verde)",
+  "obra": "Implantação de iluminação pública na Alameda Ametista (CMEI Ouro Verde)",
+  "bairro": "",
+  "projeto": "",
+  "serv": [
+   {
+    "desc": "Instalação de ponto de iluminação pública adicional – Cota Expansão 1",
+    "qtdAut": "1",
+    "unit": "4.647,99"
+   }
+  ]
+ },
+ {
+  "g": "Energizadas",
+  "l": "Avenida Gramado",
+  "obra": "Implantação de iluminação pública na Avenida Gramado (nº 7065)",
+  "bairro": "Três Lagoas",
+  "projeto": "",
+  "serv": [
+   {
+    "desc": "Instalação de ponto de iluminação pública adicional – Cota Expansão 4",
+    "qtdAut": "1",
+    "unit": "1.187,83"
+   }
+  ]
+ },
+ {
+  "g": "Energizadas",
+  "l": "Avenida Felipe Wandscheer",
+  "obra": "Implantação de iluminação pública na Avenida Felipe Wandscheer",
+  "bairro": "",
+  "projeto": "",
+  "serv": [
+   {
+    "desc": "Instalação de ponto não exclusivo de iluminação pública adicional em outras vias – Cota Expansão 3",
+    "qtdAut": "7",
+    "unit": "661,63"
+   }
+  ]
+ },
+ {
+  "g": "Energizadas",
+  "l": "Rua Airton Moreira",
+  "obra": "Implantação de iluminação pública na Rua Airton Moreira",
+  "bairro": "",
+  "projeto": "",
+  "serv": [
+   {
+    "desc": "Instalação de ponto não exclusivo de iluminação pública adicional em outras vias – Cota Expansão 3",
+    "qtdAut": "3",
+    "unit": "661,63"
+   }
+  ]
+ },
+ {
+  "g": "Energizadas",
+  "l": "Travessa 1º de Maio",
+  "obra": "Implantação de iluminação pública na Travessa 1º de Maio",
+  "bairro": "Morumbi",
+  "projeto": "",
+  "serv": [
+   {
+    "desc": "Instalação de ponto de iluminação pública adicional – Cota Expansão 1",
+    "qtdAut": "4",
+    "unit": "4.647,99"
+   }
+  ]
+ },
+ {
+  "g": "Energizadas",
+  "l": "Parquinho Vila C (Parque Presidente)",
+  "obra": "Implantação de iluminação pública no Parquinho da Vila C (Parque Presidente)",
+  "bairro": "",
+  "projeto": "",
+  "serv": [
+   {
+    "desc": "Instalação de ponto de iluminação pública adicional – Cota Expansão 1",
+    "qtdAut": "7",
+    "unit": "4.647,99"
+   }
+  ]
+ },
+ {
+  "g": "Energizadas",
+  "l": "Rua Bento Coelho",
+  "obra": "Implantação de iluminação pública na Rua Bento Coelho",
+  "bairro": "",
+  "projeto": "",
+  "serv": [
+   {
+    "desc": "Instalação de ponto de iluminação pública adicional – Cota Expansão 1",
+    "qtdAut": "3",
+    "unit": "4.647,99"
+   }
+  ]
+ },
+ {
+  "g": "Energizadas",
+  "l": "Rua Teodoro Risden",
+  "obra": "Implantação de iluminação pública na Rua Teodoro Risden",
+  "bairro": "",
+  "projeto": "",
+  "serv": [
+   {
+    "desc": "Instalação de ponto de iluminação pública adicional – Cota Expansão 1",
+    "qtdAut": "3",
+    "unit": "4.647,99"
+   }
+  ]
+ },
+ {
+  "g": "Energizadas",
+  "l": "Playground e Academia do Jardim Universitário",
+  "obra": "Implantação de iluminação pública no Playground e Academia do Jardim Universitário",
+  "bairro": "",
+  "projeto": "",
+  "serv": [
+   {
+    "desc": "Instalação de ponto de iluminação pública adicional – Cota Expansão 1",
+    "qtdAut": "2",
+    "unit": "4.647,99"
+   }
+  ]
+ },
+ {
+  "g": "Em execução",
+  "l": "Bosque Guarani",
+  "aviso": "Vistoria PARCIAL já emitida: Relatório nº 20/2026 (23/12/2026), 124 dos 206 pontos (Fase 2, área externa), com pagamento autorizado pelo Ofício 17110/2026. Em \"Qtd. executada\" informe só os pontos vistoriados no relatório. O Ofício 11301/2026 autoriza 206 pontos; o painel da IP FOZ mostra 234.",
+  "obra": "Implantação de iluminação pública no Bosque Guarani",
+  "bairro": "",
+  "projeto": "",
+  "serv": [
+   {
+    "desc": "Instalação de ponto de iluminação pública adicional – Cota Expansão 1",
+    "qtdAut": "206",
+    "unit": "4.647,92"
    }
   ]
  },
@@ -1124,48 +1244,6 @@ const OBRAS = [
  },
  {
   "g": "Autorizadas",
-  "l": "Batalhão da Polícia Militar (Av. General Meira, 2000)",
-  "obra": "Implantação de iluminação pública no Batalhão da Polícia Militar",
-  "bairro": "",
-  "projeto": "",
-  "serv": [
-   {
-    "desc": "Instalação de ponto não exclusivo de iluminação pública adicional em outras vias – Cota Expansão 3",
-    "qtdAut": "48",
-    "unit": "661,63"
-   }
-  ]
- },
- {
-  "g": "Autorizadas",
-  "l": "Alameda Ametista (CMEI Ouro Verde)",
-  "obra": "Implantação de iluminação pública na Alameda Ametista (CMEI Ouro Verde)",
-  "bairro": "",
-  "projeto": "",
-  "serv": [
-   {
-    "desc": "Instalação de ponto de iluminação pública adicional – Cota Expansão 1",
-    "qtdAut": "1",
-    "unit": "4.647,99"
-   }
-  ]
- },
- {
-  "g": "Autorizadas",
-  "l": "Avenida Gramado",
-  "obra": "Implantação de iluminação pública na Avenida Gramado (nº 7065)",
-  "bairro": "Três Lagoas",
-  "projeto": "",
-  "serv": [
-   {
-    "desc": "Instalação de ponto de iluminação pública adicional – Cota Expansão 4",
-    "qtdAut": "1",
-    "unit": "1.187,83"
-   }
-  ]
- },
- {
-  "g": "Autorizadas",
   "l": "Rua Sérgio Gaspareto",
   "obra": "Implantação de iluminação pública na Rua Sérgio Gaspareto",
   "bairro": "",
@@ -1174,20 +1252,6 @@ const OBRAS = [
    {
     "desc": "Instalação de ponto não exclusivo de iluminação pública adicional em outras vias – Cota Expansão 3",
     "qtdAut": "5",
-    "unit": "661,63"
-   }
-  ]
- },
- {
-  "g": "Autorizadas",
-  "l": "Avenida Felipe Wandscheer",
-  "obra": "Implantação de iluminação pública na Avenida Felipe Wandscheer",
-  "bairro": "",
-  "projeto": "",
-  "serv": [
-   {
-    "desc": "Instalação de ponto não exclusivo de iluminação pública adicional em outras vias – Cota Expansão 3",
-    "qtdAut": "7",
     "unit": "661,63"
    }
   ]
@@ -1222,20 +1286,6 @@ const OBRAS = [
  },
  {
   "g": "Autorizadas",
-  "l": "Rua Airton Moreira",
-  "obra": "Implantação de iluminação pública na Rua Airton Moreira",
-  "bairro": "",
-  "projeto": "",
-  "serv": [
-   {
-    "desc": "Instalação de ponto não exclusivo de iluminação pública adicional em outras vias – Cota Expansão 3",
-    "qtdAut": "3",
-    "unit": "661,63"
-   }
-  ]
- },
- {
-  "g": "Autorizadas",
   "l": "Avenida Olímpio Rafagnin",
   "obra": "Implantação de iluminação pública na Avenida Olímpio Rafagnin",
   "bairro": "",
@@ -1256,14 +1306,48 @@ const OBRAS = [
   "projeto": "",
   "serv": [
    {
-    "desc": "Instalação de ponto de iluminação pública adicional",
-    "qtdAut": "",
-    "unit": ""
+    "desc": "Instalação de ponto de iluminação pública adicional – Cota Expansão 1",
+    "qtdAut": "3",
+    "unit": "4.647,99"
    }
   ],
-  "aviso": "Ofício 16473/2026 (11/12): aprovado o valor total ajustado de R$ 13.949,97. Quantidade de pontos, cota e valor unitário não estão aqui; preencha conforme a planilha \"Custo de Expansão\"."
+  "aviso": "Ofício 16473/2026 (11/12) aprovou o valor total de R$ 13.949,97. Três pontos da Cota Expansão 1 somam R$ 13.943,97 pela tabela (diferença de R$ 6,00). Quantidade e cota conforme o levantamento da DIIP de 24/12/2026; confira com a planilha \"Custo de Expansão\"."
+ },
+ {
+  "g": "Autorizadas",
+  "l": "Rua Socó",
+  "obra": "Implantação de iluminação pública na Rua Socó",
+  "bairro": "",
+  "projeto": "",
+  "serv": [
+   {
+    "desc": "Instalação de ponto de iluminação pública adicional – Cota Expansão 1",
+    "qtdAut": "5",
+    "unit": "4.647,99"
+   }
+  ]
+ },
+ {
+  "g": "Autorizadas",
+  "l": "Travessa Roma",
+  "obra": "Implantação de iluminação pública na Travessa Roma",
+  "bairro": "",
+  "projeto": "",
+  "serv": [
+   {
+    "desc": "Instalação de ponto de iluminação pública adicional – Cota Expansão 1",
+    "qtdAut": "1",
+    "unit": "4.647,99"
+   },
+   {
+    "desc": "Instalação de ponto não exclusivo de iluminação pública adicional em outras vias – Cota Expansão 3",
+    "qtdAut": "1",
+    "unit": "661,63"
+   }
+  ]
  }
-];;
+];
+;
 function carregarObra(i) {
   if (i === '') return; const o = OBRAS[+i];
   const keep = { numero: $('numero').value, ano: $('ano').value, dataTermo: $('dataTermo').value };
