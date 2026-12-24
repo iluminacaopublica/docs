@@ -2,6 +2,28 @@
 
 Formulário de Relatório de Vistoria de Fiscalização (antes: Relatório de Vistoria com Parecer de Fiscalização; antes: Termo de Aceite de Obra de Expansão) · SMOB/DIIP · Contrato nº 208/2025.
 
+## 2.6 – 24/12/2026
+
+### Adicionado
+- Vistoria parcial: quando a quantidade executada informada é menor que a autorizada, o PDF traz, na seção 2, a frase em negrito "VISTORIA PARCIAL: este relatório abrange X dos Y quantitativos autorizados; os demais não foram objeto desta vistoria." Não há campo novo: a regra usa os campos "Qtd. autorizada" e "Qtd. executada". Se a vistoria cobre tudo, o PDF sai como antes.
+- Depois de gerar o PDF, a barra de status avisa quando a quantidade executada ficou em branco (o valor executado não aparece no relatório) ou quando o relatório foi registrado como parcial. O aviso não impede a geração.
+- 7 obras no menu "Obras com orçamento aprovado" (Ofícios 16049/2026 e 16056/2026, de 03/12/2026): Travessa 1º de Maio (4 pontos), Parquinho Vila C (7), Rua Socó (5), Rua Bento Coelho (3), Rua Teodoro Risden (3), Travessa Roma (1 da Cota 1 e 1 da Cota 3) e Playground e Academia do Jardim Universitário (2). Todas na Cota Expansão 1 a R$ 4.647,99, exceto o ponto da Cota 3 da Travessa Roma (R$ 661,63).
+- Histórico fixo do SID com os Relatórios nº 20/2026 (Bosque Guarani, área externa, vistoria parcial, 23/12/2026) e nº 21/2026 (Avenida Fiorino Brol, 24/12/2026). Posição do SID em 24/12/2026.
+
+### Alterado
+- Playground da Praça Sérgio Luiz Winkert: de 1 para 2 pontos, conforme o projeto revisado (Ofício 16804/2026, de 16/12/2026).
+- Rua Perdigão: agora com 3 pontos da Cota Expansão 1 a R$ 4.647,99. Pela tabela o total é R$ 13.943,97 e o Ofício 16473/2026 aprovou R$ 13.949,97 (diferença de R$ 6,00, registrada no aviso da obra).
+- Avisos de Bosque Guarani (vistoria parcial já emitida, Relatório nº 20/2026) e de Avenida Fiorino Brol (Relatório nº 21/2026 emitido) atualizados.
+- Grupos do menu refeitos conforme o painel da IP FOZ de 24/12/2026: "Energizadas" (pontos instalados iguais ou maiores que os autorizados), "Em execução" (instalação parcial) e "Autorizadas" (nada instalado).
+
+### Removido
+- Campo CRG14 e Campo e entorno, Bairro Três Bandeiras: não há ofício de aprovação do orçamento (o aviso do menu já dizia isso) e as duas obras não constam no painel de obras da DIIP.
+
+### Atenção
+- O menu tem 35 obras, as mesmas 35 com orçamento aprovado no painel público da DIIP em 24/12/2026. Av. João Ricieri e Rua Ivatuba ainda não têm ofício de aprovação e por isso não estão no menu.
+- O histórico guardado em cada navegador não foi alterado. Quem deixou a página aberta precisa recarregar (Ctrl+F5 ou Cmd+Shift+R) para ver o menu novo.
+- A lista do SID é parte do código (`HIST_SID`) e precisa ser atualizada a cada nova emissão.
+
 ## 2.5 – 17/12/2026
 
 ### Adicionado
