@@ -1,5 +1,8 @@
 # Histórico de versões do painel de obras de expansão (SMOB/DIIP)
 
+## 1.4 · 24/12/2026
+- Animação do topo refeita: dois fiscais da Prefeitura vistoriam juntos cada ponto de luz e o balão mostra apenas "OK". Uma das luminárias falha na vistoria (pisca e não acende) e recebe o X vermelho de pendência.
+
 ## 1.3 · 24/12/2026
 - Animação no topo da página: um fiscal da Prefeitura vistoria cada ponto de luz, registra a vistoria como conforme e a luminária acende. A animação respeita a preferência do sistema por menos movimento.
 - Logotipo da Secretaria de Obras em versão colorida no tema claro, mantida a versão branca no tema escuro.
