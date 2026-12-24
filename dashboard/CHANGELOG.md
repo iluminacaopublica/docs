@@ -1,5 +1,8 @@
 # Histórico de versões do painel de obras de expansão (SMOB/DIIP)
 
+## 1.9 · 24/12/2026
+- Celular pequeno (320 px): os cartões de situação e as linhas de conferência passam a caber na largura da tela, sem rolagem lateral.
+
 ## 1.8 · 24/12/2026
 - Celular: o menu do topo deixou de ficar sobre o conteúdo, e a página não rola mais para o lado por causa do filtro de situação. A cena animada fica na faixa de baixo do topo, sem passar atrás do texto.
 - Relatórios de vistoria 4, 5, 7, 8, 9, 11 e 12: passa a constar o parecer "Conforme, sem pendências", conferido em cada relatório no SID. No Relatório 11, Winkert, 2 de 2 pontos.
