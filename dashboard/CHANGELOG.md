@@ -1,5 +1,8 @@
 # Histórico de versões do painel de obras de expansão (SMOB/DIIP)
 
+## 1.7 · 24/12/2026
+- Animação do topo: retirado o texto "Prefeitura de Foz" da caçamba da caminhonete; fica só o logotipo da Prefeitura na porta.
+
 ## 1.6 · 24/12/2026
 - Animação do topo: o carro foi trocado por uma caminhonete branca da Prefeitura, de cabine dupla, com cones na caçamba e giroflex, e o logotipo da Prefeitura na porta. As portas não abrem: os fiscais descem ao lado da cabine e seguem para a vistoria.
 
