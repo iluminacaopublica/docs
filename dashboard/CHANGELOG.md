@@ -1,5 +1,9 @@
 # Histórico de versões do painel de obras de expansão (SMOB/DIIP)
 
+## 1.2 · 24/12/2026
+- Novo quadro com os saldos das contas do Sistema de Liquidez (Vinculada, Reserva e Expansão), conforme os extratos de 17/12/2026, com o saldo mínimo contratual de cada conta.
+- Logotipo da Secretaria de Obras em versão preta para o tema claro e branca para o tema escuro.
+
 ## 1.1 · 24/12/2026
 - Incluídas as Notas de Empenho 35965/2026 (global, R$ 2.478.074,37, cobre 15 obras e os 2 pontos do Winkert) e 35977/2026 (R$ 62.817,71, diferença de T2 para T3), ambas de 21/12/2026.
 - A Nota 32381 passa a constar como anulada e substituída pela 35965.
