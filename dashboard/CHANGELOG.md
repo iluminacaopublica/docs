@@ -1,5 +1,8 @@
 # Histórico de versões do painel de obras de expansão (SMOB/DIIP)
 
+## 1.12 · 24/12/2026
+- Integração ao Muse: a verificação diária do SID e do e-mail da Iluminação Pública e a atualização deste painel passam a ser feitas de forma automática, com conferência dos totais antes de cada publicação.
+
 ## 1.11 · 24/12/2026
 - Cabeçalho entre 761 e 1200 px de largura (tablet e janela estreita): o texto da Diretoria, da Secretaria e do painel passa a aparecer, com o menu em uma segunda linha.
 
