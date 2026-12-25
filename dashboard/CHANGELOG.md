@@ -1,5 +1,10 @@
 # Histórico de versões do painel de obras de expansão (SMOB/DIIP)
 
+## 1.13 · 25/12/2026
+- Primeira verificação automática diária do SID e do painel da concessionária, com a posição conferida em 25/12/2026: nenhum documento novo no SID desde 24/12/2026.
+- Dados da concessionária relidos em 25/12/2026: Avenida Fiorino Brol, Travessa 1º de Maio, CMEI Ouro Verde e Batalhão da Polícia Militar passam a constar como concluídas, com aceite informado pela concessionária. Totais: 37 obras, 1.031 pontos autorizados e 814 instalados.
+- Bosque Guarani: o valor informado pela concessionária passou a corresponder a 207 pontos, contra 206 pontos aprovados pela Prefeitura (Ofício 11301/2026). A divergência segue em conferência e os valores da Prefeitura não mudam.
+
 ## 1.12 · 24/12/2026
 - Integração ao Muse: a verificação diária do SID e do e-mail da Iluminação Pública e a atualização deste painel passam a ser feitas de forma automática, com conferência dos totais antes de cada publicação.
 
