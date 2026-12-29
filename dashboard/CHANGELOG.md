@@ -1,5 +1,11 @@
 # Histórico de versões do painel de obras de expansão (SMOB/DIIP)
 
+## 1.23 · 29/12/2026
+- Registradas as vistorias de 5 obras que já tinham relatório no SID e ainda não constavam do painel: Rua Manoel Laurindo, Rua João de Barro, Rua Anhembi, Projeto Sol Nascente e Av. Bonito Lindo, todas com parecer conforme, sem pendências. O total vistoriado passa a 509 pontos em 19 obras.
+- Registrado o pagamento do Boletim de Medição Suplementar nº 009: TED da Caixa Econômica Federal de 29/12/2026, de R$ 2.039.285,53 líquidos à concessionária, com as retenções de ISS e IR mantidas na Conta Vinculada. A diferença de T3, de R$ 96.591,38, será paga na Medição nº 010.
+- O selo das obras mudou: verde de Pago para as obras quitadas em T2 e âmbar de Pago parcial para o Bosque Guarani, pago apenas nos 124 pontos da Fase 2.
+- Contas atualizadas pelos extratos da Caixa de 29/12/2026, com os saldos aplicados em CDB em 28/12/2026. A integralização pedida pelo Verificador Independente ainda não aparece nos extratos.
+
 ## 1.22 · 29/12/2026
 - Obras tecnicamente finalizadas ganharam selo verde na tabela e aviso verde no detalhe: são as obras com Termo de Aceite do Verificador Independente para todos os pontos aprovados.
 
