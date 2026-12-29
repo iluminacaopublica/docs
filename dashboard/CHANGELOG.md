@@ -1,5 +1,8 @@
 # Histórico de versões do painel de obras de expansão (SMOB/DIIP)
 
+## 1.15 · 29/12/2026
+- Novo layout do painel, no mesmo padrão visual do painel Meus Investimentos: fundo claro quente, navegação em pílula, cartão principal azul em degradê, cartões brancos bem arredondados e leitura mais limpa no celular. Dados, cálculos e regras não mudam.
+
 ## 1.14 · 29/12/2026
 - Termos de Aceite do Verificador Independente registrados: Manifestação nº 001 REV05, com 28 pontos em 2 obras, e Manifestação nº 002 REV10, com 481 pontos em 17 obras, encaminhadas em 28/12/2026.
 - No total, 509 pontos em 19 obras passam a constar com Termo de Aceite, e a variável PIPAm passa de 0 para 509 pontos. O Bosque Guarani tem aceite parcial, restrito aos 124 pontos da área externa.
