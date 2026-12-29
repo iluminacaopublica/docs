@@ -1,5 +1,8 @@
 # Histórico de versões do painel de obras de expansão (SMOB/DIIP)
 
+## 1.25 · 29/12/2026
+- Aviso na seção de pagamentos e nos detalhes das obras: os valores pagos em T2 são brutos, antes das retenções de ISS e de IR. No Boletim nº 009, o líquido transferido à concessionária foi de R$ 2.039.285,53.
+
 ## 1.24 · 29/12/2026
 - Conta Vinculada: a Caixa aplicou em CDB, em 29/12/2026, o saldo remanescente de R$ 460.700,00, concluindo as aplicações pedidas pelo Ofício nº 17135/26. O total da conta não muda: R$ 3.863.637,60, agora quase todo aplicado.
 
