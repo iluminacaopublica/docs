@@ -1,5 +1,8 @@
 # Histórico de versões do painel de obras de expansão (SMOB/DIIP)
 
+## 1.24 · 29/12/2026
+- Conta Vinculada: a Caixa aplicou em CDB, em 29/12/2026, o saldo remanescente de R$ 460.700,00, concluindo as aplicações pedidas pelo Ofício nº 17135/26. O total da conta não muda: R$ 3.863.637,60, agora quase todo aplicado.
+
 ## 1.23 · 29/12/2026
 - Registradas as vistorias de 5 obras que já tinham relatório no SID e ainda não constavam do painel: Rua Manoel Laurindo, Rua João de Barro, Rua Anhembi, Projeto Sol Nascente e Av. Bonito Lindo, todas com parecer conforme, sem pendências. O total vistoriado passa a 509 pontos em 19 obras.
 - Registrado o pagamento do Boletim de Medição Suplementar nº 009: TED da Caixa Econômica Federal de 29/12/2026, de R$ 2.039.285,53 líquidos à concessionária, com as retenções de ISS e IR mantidas na Conta Vinculada. A diferença de T3, de R$ 96.591,38, será paga na Medição nº 010.
