@@ -1,5 +1,9 @@
 # Histórico de versões do painel de obras de expansão (SMOB/DIIP)
 
+## 1.20 · 29/12/2026
+- Removido o código da animação do topo, que já não aparecia no painel, deixando a página mais leve.
+- Novo filtro por pendência nas obras: sem empenho, sem vistoria, em conferência, com aceite e sem pagamento e parada há mais de 30 dias.
+
 ## 1.19 · 29/12/2026
 - Texto da conferência reforçado: as quantidades corretas são as da Prefeitura, checadas e fiscalizadas; o painel da concessionária serve apenas para comparação.
 
