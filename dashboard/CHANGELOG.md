@@ -1,5 +1,8 @@
 # Histórico de versões do painel de obras de expansão (SMOB/DIIP)
 
+## 1.27 · 29/12/2026
+- Lista de vistorias: os relatórios de 06/11/2026 passam a ser identificados como Relatório, e os demais como Relatório de Vistoria de Fiscalização, que são os dois tipos de documento usados no SID. Isso diferencia os números repetidos entre as duas séries, como o 4/2026 da Rua Manoel Laurindo e o 4/2026 da Avenida Paraná.
+
 ## 1.26 · 29/12/2026
 - Layout: a linha inicial passa a mostrar só os Pagamentos oficiais, em largura total, e o quadro de pontos aprovados por cota de expansão desceu para depois da seção Situação.
 
