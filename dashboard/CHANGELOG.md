@@ -1,5 +1,8 @@
 # Histórico de versões do painel de obras de expansão (SMOB/DIIP)
 
+## 1.18 · 29/12/2026
+- Ajuste de margem lateral no celular: topo, aviso do T3 e cartão principal não encostam mais nas bordas da tela.
+
 ## 1.17 · 29/12/2026
 - Leitura do painel da concessionária atualizada para 29/12/2026: 36 obras, 1.026 pontos autorizados, 837 instalados e R$ 4.276.282,52.
 - Rua Socó saiu da lista da concessionária e entrou em conferência, mantidos os 5 pontos aprovados pela Prefeitura.
