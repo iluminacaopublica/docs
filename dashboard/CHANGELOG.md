@@ -1,5 +1,8 @@
 # Histórico de versões do painel de obras de expansão (SMOB/DIIP)
 
+## 1.19 · 29/12/2026
+- Texto da conferência reforçado: as quantidades corretas são as da Prefeitura, checadas e fiscalizadas; o painel da concessionária serve apenas para comparação.
+
 ## 1.18 · 29/12/2026
 - Ajuste de margem lateral no celular: topo, aviso do T3 e cartão principal não encostam mais nas bordas da tela.
 
