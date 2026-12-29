@@ -1,5 +1,10 @@
 # Histórico de versões do painel de obras de expansão (SMOB/DIIP)
 
+## 1.14 · 29/12/2026
+- Termos de Aceite do Verificador Independente registrados: Manifestação nº 001 REV05, com 28 pontos em 2 obras, e Manifestação nº 002 REV10, com 481 pontos em 17 obras, encaminhadas em 28/12/2026.
+- No total, 509 pontos em 19 obras passam a constar com Termo de Aceite, e a variável PIPAm passa de 0 para 509 pontos. O Bosque Guarani tem aceite parcial, restrito aos 124 pontos da área externa.
+- A apuração da Cota Expansão pelo Verificador Independente, de R$ 2.270.669,77 pela fórmula do Anexo 7, passa a constar nos critérios, sem substituir os valores aprovados em T2 e T3 e sem registro de pagamento realizado.
+
 ## 1.13 · 25/12/2026
 - Primeira verificação automática diária do SID e do painel da concessionária, com a posição conferida em 25/12/2026: nenhum documento novo no SID desde 24/12/2026.
 - Dados da concessionária relidos em 25/12/2026: Avenida Fiorino Brol, Travessa 1º de Maio, CMEI Ouro Verde e Batalhão da Polícia Militar passam a constar como concluídas, com aceite informado pela concessionária. Totais: 37 obras, 1.031 pontos autorizados e 814 instalados.
