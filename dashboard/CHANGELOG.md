@@ -1,5 +1,8 @@
 # Histórico de versões do painel de obras de expansão (SMOB/DIIP)
 
+## 1.22 · 29/12/2026
+- Obras tecnicamente finalizadas ganharam selo verde na tabela e aviso verde no detalhe: são as obras com Termo de Aceite do Verificador Independente para todos os pontos aprovados.
+
 ## 1.21 · 29/12/2026
 - Filtro de pendências corrigido: a opção de obras em conferência não aparece na versão pública do painel, em que a conferência fica oculta.
 
