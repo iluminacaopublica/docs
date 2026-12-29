@@ -1,5 +1,8 @@
 # Histórico de versões do painel de obras de expansão (SMOB/DIIP)
 
+## 1.16 · 29/12/2026
+- Retirada a cena animada do topo do painel, que ficou fora de contexto no novo layout.
+
 ## 1.15 · 29/12/2026
 - Novo layout do painel, no mesmo padrão visual do painel Meus Investimentos: fundo claro quente, navegação em pílula, cartão principal azul em degradê, cartões brancos bem arredondados e leitura mais limpa no celular. Dados, cálculos e regras não mudam.
 
