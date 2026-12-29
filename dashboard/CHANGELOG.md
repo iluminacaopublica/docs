@@ -1,5 +1,8 @@
 # Histórico de versões do painel de obras de expansão (SMOB/DIIP)
 
+## 1.26 · 29/12/2026
+- Layout: a linha inicial passa a mostrar só os Pagamentos oficiais, em largura total, e o quadro de pontos aprovados por cota de expansão desceu para depois da seção Situação.
+
 ## 1.25 · 29/12/2026
 - Aviso na seção de pagamentos e nos detalhes das obras: os valores pagos em T2 são brutos, antes das retenções de ISS e de IR. No Boletim nº 009, o líquido transferido à concessionária foi de R$ 2.039.285,53.
 
