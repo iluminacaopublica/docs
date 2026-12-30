@@ -1,5 +1,10 @@
 # Histórico de versões do painel de obras de expansão (SMOB/DIIP)
 
+## 1.28 · 30/12/2026
+- Leitura do painel da concessionária atualizada para 30/12/2026: 36 obras, 1.026 pontos autorizados, 842 instalados e R$ 4.276.282,52. São 5 pontos instalados a mais que em 29/12/2026, todos da Rua Sérgio Gaspareto.
+- Rua Sérgio Gaspareto passou a constar como energizada no painel da concessionária, com 5 de 5 pontos instalados, e Travessa Roma, Rua Perdigão e Av. Olímpio Rafagnin passaram a constar em execução, ainda sem pontos instalados.
+- Verificação diária do SID e do e-mail da Iluminação Pública em 30/12/2026: nenhum documento novo no SID e nenhum e-mail novo na data. Os dados aprovados pela Prefeitura não mudam.
+
 ## 1.27 · 29/12/2026
 - Lista de vistorias: os relatórios de 06/11/2026 passam a ser identificados como Relatório, e os demais como Relatório de Vistoria de Fiscalização, que são os dois tipos de documento usados no SID. Isso diferencia os números repetidos entre as duas séries, como o 4/2026 da Rua Manoel Laurindo e o 4/2026 da Avenida Paraná.
 
